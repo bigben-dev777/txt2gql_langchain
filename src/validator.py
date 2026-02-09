@@ -108,7 +108,7 @@ class QueryValidator:
 # Usage
 if __name__ == "__main__":
     validator = QueryValidator(
-        endpoint="https://api.subquery.network/sq/your-project"
+        endpoint="https://index-api.onfinality.io/sq/subquery/subquery-mainnet"
     )
     results = validator.validate_corpus()
     report = validator.generate_validation_report(results)

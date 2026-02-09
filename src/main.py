@@ -6,11 +6,11 @@ from datetime import datetime
 import uuid
 import json
 
-from vector_store import VectorStore
-from query_generator import QueryGenerator, ConfidenceLevel
-from executor import QueryExecutor
-from fallback_chain import FallbackChain
-from feedback_loop import FeedbackCollector, QueryFeedback
+from src.vector_store import VectorStore
+from src.query_generator import QueryGenerator, ConfidenceLevel
+from src.executor import QueryExecutor
+from src.fallback_chain import FallbackChain
+from src.feedback_loop import FeedbackCollector, QueryFeedback
 
 @dataclass
 class QueryResponse:

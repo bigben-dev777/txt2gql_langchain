@@ -1,0 +1,79 @@
+[
+  {
+    "natural_language": "Get indexer with ID abc123",
+    "graphql_query": "query {\n  indexer(id: \"abc123\") {\n    id\n    metadata\n    totalStake\n    commission\n    active\n  }\n}",
+    "complexity": "simple",
+    "entities_involved": [
+      "Indexer"
+    ],
+    "description": "Direct entity lookup by ID",
+    "validated": true,
+    "execution_result": {
+      "indexer": null
+    }
+  },
+  {
+    "natural_language": "Show me the current era",
+    "graphql_query": "query {\n  eras(first: 1, orderBy: START_BLOCK_DESC) {\n    nodes {\n      id\n      startBlock\n      endBlock\n      totalRewards\n    }\n  }\n}",
+    "complexity": "simple",
+    "entities_involved": [
+      "Era"
+    ],
+    "description": "Get latest era with ordering",
+    "validated": false
+  },
+  {
+    "natural_language": "List all delegators for indexer xyz789",
+    "graphql_query": "query {\n  delegators(filter: { indexerId: { equalTo: \"xyz789\" } }) {\n    nodes {\n      id\n      amount\n      delegator {\n        id\n      }\n      createdAt\n    }\n    totalCount\n  }\n}",
+    "complexity": "single_join",
+    "entities_involved": [
+      "Delegator",
+      "Indexer"
+    ],
+    "description": "Filter delegators by indexer relationship",
+    "validated": false
+  },
+  {
+    "natural_language": "What indexers are active in era 100?",
+    "graphql_query": "query {\n  indexerEras(filter: { eraId: { equalTo: \"100\" } }) {\n    nodes {\n      indexer {\n        id\n        metadata\n        totalStake\n      }\n      rewards\n      queryCount\n    }\n  }\n}",
+    "complexity": "single_join",
+    "entities_involved": [
+      "IndexerEra",
+      "Indexer",
+      "Era"
+    ],
+    "description": "Join through era-indexer relationship",
+    "validated": false
+  },
+  {
+    "natural_language": "Show me the top 10 indexers by total stake with their delegator count",
+    "graphql_query": "query {\n  indexers(first: 10, orderBy: TOTAL_STAKE_DESC, filter: { active: { equalTo: true } }) {\n    nodes {\n      id\n      metadata\n      totalStake\n      commission\n      delegators {\n        totalCount\n      }\n    }\n  }\n}",
+    "complexity": "multi_join",
+    "entities_involved": [
+      "Indexer",
+      "Delegator"
+    ],
+    "description": "Ordered query with nested count",
+    "validated": false
+  },
+  {
+    "natural_language": "Get the total rewards distributed in the last 5 eras",
+    "graphql_query": "query {\n  eras(first: 5, orderBy: START_BLOCK_DESC) {\n    nodes {\n      id\n      totalRewards\n      indexerRewards\n      delegatorRewards\n    }\n    aggregates {\n      sum {\n        totalRewards\n      }\n    }\n  }\n}",
+    "complexity": "aggregation",
+    "entities_involved": [
+      "Era"
+    ],
+    "description": "Aggregation query with sum",
+    "validated": false
+  },
+  {
+    "natural_language": "What is the average commission rate across all active indexers?",
+    "graphql_query": "query {\n  indexers(filter: { active: { equalTo: true } }) {\n    aggregates {\n      average {\n        commission\n      }\n    }\n    totalCount\n  }\n}",
+    "complexity": "aggregation",
+    "entities_involved": [
+      "Indexer"
+    ],
+    "description": "Aggregate average calculation",
+    "validated": false
+  }
+]
